@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ToneShare - Effect Setup Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "surface-dark": "#1C2333",
+                        "surface-light": "#ffffff"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for the pedalboard */
+        .pedalboard-scroll::-webkit-scrollbar {
+            height: 12px;
+        }
+        .pedalboard-scroll::-webkit-scrollbar-track {
+            background: #1e2532;
+            border-radius: 8px;
+        }
+        .pedalboard-scroll::-webkit-scrollbar-thumb {
+            background: #3f495e;
+            border-radius: 8px;
+            border: 3px solid #1e2532;
+        }
+        .pedalboard-scroll::-webkit-scrollbar-thumb:hover {
+            background: #556075;
+        }
+
+        /* Knob styles */
+        .knob-circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-slate-900 dark:text-white overflow-x-hidden min-h-screen flex flex-col">
+<!-- Navbar -->
+<header class="w-full border-b border-solid border-slate-200 dark:border-[#282e39] bg-surface-light dark:bg-[#111318]">
+    <div class="max-w-[1280px] mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+            <a class="flex items-center gap-3 text-primary dark:text-white group" href="index.html">
+                <div class="size-8 text-primary dark:text-white transition-transform group-hover:scale-110">
+                    <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <h2 class="text-xl font-bold tracking-tight">ToneShare</h2>
+            </a>
+            <nav class="hidden md:flex items-center gap-6">
+                <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-medium transition-colors" href="explore.html">Explore</a>
+                <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-medium transition-colors" href="explore.html">Pedalboards</a>
+                <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-medium transition-colors" href="explore.html">Artists</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-4 md:gap-6">
+            <div class="hidden sm:flex w-full max-w-xs items-center rounded-lg bg-slate-100 dark:bg-[#282e39] px-3 py-2">
+                <span class="material-symbols-outlined text-slate-400 text-[20px]">search</span>
+                <input class="w-full bg-transparent border-none text-sm ml-2 focus:ring-0 placeholder:text-slate-400 text-slate-900 dark:text-white" placeholder="Search setups..."/>
+            </div>
+            <a href="login.html" class="bg-center bg-no-repeat bg-cover rounded-full size-9 ring-2 ring-slate-200 dark:ring-slate-700 cursor-pointer" data-alt="User avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBePKYQpGR0hAue8wx7ICiBXLHs0YjZnK-8IAlMrdmSD95ROfN8zbNZ8ImPxaBW3l4Xj13666UykPmiLWBZlTIVezgywaRZ9voxqu48xh8k8ON5UgWGf4uA02uydSAzv2dJIa12fVvuDLY8jWODnk9qKTfBT90OlO4ec94pEde13uu-s_bVec1EuBHXe9xgk0Am4dWc8xJZpYLiTbmHUxz_lMUO2T-lHv0XpoQ7gSK6Xg-jdWZcbX1jR7Mdu8HmJ5yzuk1ufM5VzvY");'></a>
+        </div>
+    </div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-[1280px] mx-auto px-4 md:px-8 py-6 md:py-10">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-[#9da6b9] mb-6">
+<a class="hover:text-primary dark:hover:text-white transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:text-primary dark:hover:text-white transition-colors" href="#">Songs</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:text-primary dark:hover:text-white transition-colors" href="#">Neon Soul</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="font-medium text-slate-900 dark:text-white">John's Clean Tone</span>
+</div>
+<!-- Header Section -->
+<div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 mb-8">
+<div class="flex-1 space-y-4">
+<div>
+<h1 class="text-3xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white mb-2">John's Clean Tone</h1>
+<div class="flex items-center gap-2 text-slate-500 dark:text-[#9da6b9]">
+<span>Created by</span>
+<a class="font-medium text-primary hover:underline" href="#">@GuitarHero99</a>
+<span class="w-1 h-1 rounded-full bg-slate-400"></span>
+<span class="text-xs">Updated 2 days ago</span>
+</div>
+</div>
+<!-- Chips -->
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-[#282e39] text-slate-700 dark:text-white text-xs font-medium border border-transparent dark:border-slate-700">
+<span class="material-symbols-outlined text-[16px]">piano</span>
+                        Electric Guitar
+                    </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-[#282e39] text-slate-700 dark:text-white text-xs font-medium border border-transparent dark:border-slate-700">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                        Intermediate
+                    </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 dark:bg-[#135bec]/20 text-primary dark:text-[#60a5fa] text-xs font-medium border border-primary/20">
+<span class="material-symbols-outlined text-[16px]">music_note</span>
+                        Neo-Soul
+                    </span>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex flex-wrap items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary hover:bg-blue-600 text-white font-medium text-sm transition-all shadow-lg shadow-primary/25">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+                    Clone Setup
+                </button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-light dark:bg-[#282e39] border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-[#323946] text-slate-700 dark:text-white font-medium text-sm transition-all">
+<span class="material-symbols-outlined text-[20px] text-pink-500 fill-1">favorite</span>
+<span>24</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-light dark:bg-[#282e39] border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-[#323946] text-slate-700 dark:text-white font-medium text-sm transition-all">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+                    Save
+                </button>
+</div>
+</div>
+<!-- Creator Note -->
+<div class="mb-10 p-6 rounded-xl bg-slate-100 dark:bg-[#1C2333] border-l-4 border-primary">
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">format_quote</span>
+                Creator's Note
+            </h3>
+<p class="text-slate-700 dark:text-slate-300 text-lg leading-relaxed italic">
+                "I use this mostly for the verse sections. It's crucial to roll off the volume knob on your guitar slightly (around 7 or 8) to get that glass-like quality before the chorus kicks in. The compressor is set to sustain just enough without squashing the dynamics."
+            </p>
+</div>
+<!-- Signal Chain Visualization (Hero) -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">cable</span>
+                    Signal Chain
+                </h2>
+<div class="flex gap-2">
+<button class="p-2 rounded hover:bg-slate-200 dark:hover:bg-[#282e39] text-slate-500 transition-colors">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+<button class="p-2 rounded hover:bg-slate-200 dark:hover:bg-[#282e39] text-slate-500 transition-colors">
+<span class="material-symbols-outlined">zoom_out</span>
+</button>
+</div>
+</div>
+<!-- Pedalboard Container -->
+<div class="relative w-full rounded-2xl bg-slate-200 dark:bg-[#161b26] border border-slate-300 dark:border-[#282e39] p-8 md:p-12 overflow-hidden shadow-inner">
+<!-- Background Texture/Grid -->
+<div class="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]" style="background-image: radial-gradient(circle, #888 1px, transparent 1px); background-size: 20px 20px;"></div>
+<!-- Scrollable Track -->
+<div class="pedalboard-scroll overflow-x-auto pb-8 -mx-4 px-4 md:px-0">
+<div class="flex items-center min-w-max">
+<!-- Input Node -->
+<div class="flex flex-col items-center gap-2 mr-4">
+<div class="size-14 rounded-full bg-surface-light dark:bg-[#282e39] flex items-center justify-center border-2 border-slate-300 dark:border-slate-600 shadow-lg z-10">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-300 text-2xl">input</span>
+</div>
+<span class="text-xs font-bold uppercase text-slate-500 tracking-wider">Input</span>
+</div>
+<!-- Connector 1 -->
+<div class="h-1 w-16 bg-gradient-to-r from-slate-400 to-slate-600 dark:from-slate-600 dark:to-slate-500 rounded-full relative">
+<div class="absolute -right-1 -top-1.5 text-slate-600 dark:text-slate-500">
+<span class="material-symbols-outlined text-[16px] rotate-[-90deg]">arrow_drop_down</span>
+</div>
+</div>
+<!-- Pedal 1: Compressor -->
+<div class="group relative flex flex-col w-[200px] bg-surface-light dark:bg-[#1C2333] rounded-xl shadow-xl border border-slate-200 dark:border-[#282e39] mx-2 hover:-translate-y-1 transition-transform duration-300">
+<!-- Pedal Header -->
+<div class="p-4 border-b border-slate-100 dark:border-[#282e39] flex items-center gap-3 bg-gradient-to-b from-transparent to-slate-50/50 dark:to-white/5 rounded-t-xl">
+<div class="size-10 rounded bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-400">graphic_eq</span>
+</div>
+<div class="overflow-hidden">
+<h4 class="font-bold text-slate-800 dark:text-white text-sm truncate">Compressor</h4>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wide truncate">Keeley 4-Knob</p>
+</div>
+</div>
+<!-- Pedal Controls -->
+<div class="p-4 grid grid-cols-2 gap-y-4 gap-x-2">
+<!-- Knob 1 -->
+<div class="flex flex-col items-center gap-1">
+<div class="relative size-10">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-slate-200 dark:text-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-blue-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="60, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<span class="text-[10px] font-mono text-slate-500">SUSTAIN</span>
+</div>
+<!-- Knob 2 -->
+<div class="flex flex-col items-center gap-1">
+<div class="relative size-10">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-slate-200 dark:text-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-blue-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="40, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<span class="text-[10px] font-mono text-slate-500">LEVEL</span>
+</div>
+<!-- Knob 3 -->
+<div class="flex flex-col items-center gap-1">
+<div class="relative size-10">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-slate-200 dark:text-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-blue-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="30, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<span class="text-[10px] font-mono text-slate-500">ATTACK</span>
+</div>
+<!-- Knob 4 -->
+<div class="flex flex-col items-center gap-1">
+<div class="relative size-10">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-slate-200 dark:text-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-blue-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="10, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<span class="text-[10px] font-mono text-slate-500">CLIP</span>
+</div>
+</div>
+<!-- Status Light -->
+<div class="absolute bottom-3 left-1/2 -translate-x-1/2 w-8 h-1.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.6)]"></div>
+</div>
+<!-- Connector 2 -->
+<div class="h-1 w-16 bg-gradient-to-r from-slate-400 to-slate-600 dark:from-slate-600 dark:to-slate-500 rounded-full relative">
+<div class="absolute -right-1 -top-1.5 text-slate-600 dark:text-slate-500">
+<span class="material-symbols-outlined text-[16px] rotate-[-90deg]">arrow_drop_down</span>
+</div>
+</div>
+<!-- Pedal 2: Overdrive -->
+<div class="group relative flex flex-col w-[200px] bg-surface-light dark:bg-[#1C2333] rounded-xl shadow-xl border border-slate-200 dark:border-[#282e39] mx-2 hover:-translate-y-1 transition-transform duration-300">
+<div class="p-4 border-b border-slate-100 dark:border-[#282e39] flex items-center gap-3 bg-gradient-to-b from-transparent to-slate-50/50 dark:to-white/5 rounded-t-xl">
+<div class="size-10 rounded bg-green-100 dark:bg-green-900/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-green-600 dark:text-green-400">offline_bolt</span>
+</div>
+<div class="overflow-hidden">
+<h4 class="font-bold text-slate-800 dark:text-white text-sm truncate">Overdrive</h4>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wide truncate">Ibanez TS9</p>
+</div>
+</div>
+<div class="p-4 grid grid-cols-3 gap-y-4 gap-x-1">
+<div class="flex flex-col items-center gap-1">
+<div class="relative size-10">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-slate-200 dark:text-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-green-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="20, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<span class="text-[10px] font-mono text-slate-500">DRIVE</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="relative size-10">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-slate-200 dark:text-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-green-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="50, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<span class="text-[10px] font-mono text-slate-500">TONE</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="relative size-10">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-slate-200 dark:text-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-green-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="80, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<span class="text-[10px] font-mono text-slate-500">LEVEL</span>
+</div>
+</div>
+<div class="absolute bottom-3 left-1/2 -translate-x-1/2 w-8 h-1.5 rounded-full bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.6)]"></div>
+</div>
+<!-- Connector 3 -->
+<div class="h-1 w-16 bg-gradient-to-r from-slate-400 to-slate-600 dark:from-slate-600 dark:to-slate-500 rounded-full relative">
+<div class="absolute -right-1 -top-1.5 text-slate-600 dark:text-slate-500">
+<span class="material-symbols-outlined text-[16px] rotate-[-90deg]">arrow_drop_down</span>
+</div>
+</div>
+<!-- Pedal 3: Reverb -->
+<div class="group relative flex flex-col w-[200px] bg-surface-light dark:bg-[#1C2333] rounded-xl shadow-xl border border-slate-200 dark:border-[#282e39] mx-2 hover:-translate-y-1 transition-transform duration-300">
+<div class="p-4 border-b border-slate-100 dark:border-[#282e39] flex items-center gap-3 bg-gradient-to-b from-transparent to-slate-50/50 dark:to-white/5 rounded-t-xl">
+<div class="size-10 rounded bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-indigo-600 dark:text-indigo-400">blur_on</span>
+</div>
+<div class="overflow-hidden">
+<h4 class="font-bold text-slate-800 dark:text-white text-sm truncate">Reverb</h4>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wide truncate">Strymon BigSky</p>
+</div>
+</div>
+<div class="p-4 grid grid-cols-2 gap-y-4 gap-x-2">
+<div class="flex flex-col items-center gap-1">
+<div class="relative size-10">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-slate-200 dark:text-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-indigo-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="65, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<span class="text-[10px] font-mono text-slate-500">DECAY</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="relative size-10">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-slate-200 dark:text-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-indigo-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="45, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<span class="text-[10px] font-mono text-slate-500">MIX</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="relative size-10">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-slate-200 dark:text-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-indigo-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="10, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<span class="text-[10px] font-mono text-slate-500">PRE-D</span>
+</div>
+<div class="flex flex-col items-center gap-1 justify-center">
+<span class="bg-indigo-900/40 text-indigo-300 text-[10px] px-1.5 py-0.5 rounded border border-indigo-500/30">HALL</span>
+</div>
+</div>
+<div class="absolute bottom-3 left-1/2 -translate-x-1/2 w-8 h-1.5 rounded-full bg-indigo-500 shadow-[0_0_10px_rgba(99,102,241,0.6)]"></div>
+</div>
+<!-- Connector 4 -->
+<div class="h-1 w-16 bg-gradient-to-r from-slate-400 to-slate-600 dark:from-slate-600 dark:to-slate-500 rounded-full relative">
+<div class="absolute -right-1 -top-1.5 text-slate-600 dark:text-slate-500">
+<span class="material-symbols-outlined text-[16px] rotate-[-90deg]">arrow_drop_down</span>
+</div>
+</div>
+<!-- Output Node -->
+<div class="flex flex-col items-center gap-2 ml-4">
+<div class="size-14 rounded-full bg-surface-light dark:bg-[#282e39] flex items-center justify-center border-2 border-slate-300 dark:border-slate-600 shadow-lg z-10">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-300 text-2xl">speaker</span>
+</div>
+<span class="text-xs font-bold uppercase text-slate-500 tracking-wider">Output</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 flex justify-between items-center text-sm text-slate-500 dark:text-slate-400">
+<p>Signal flow is left to right.</p>
+<div class="flex gap-4">
+<span class="flex items-center gap-1"><span class="block size-2 rounded-full bg-blue-500"></span> Active</span>
+<span class="flex items-center gap-1"><span class="block size-2 rounded-full bg-slate-500"></span> Bypassed</span>
+</div>
+</div>
+</section>
+<!-- More Details Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-white dark:bg-[#1C2333] rounded-xl p-6 shadow-sm border border-slate-200 dark:border-[#282e39]">
+<h3 class="text-lg font-bold mb-4 text-slate-900 dark:text-white">Gear Used</h3>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-[#282e39]">
+<div class="size-10 bg-slate-100 dark:bg-[#282e39] rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400">piano</span>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-800 dark:text-white">Fender Stratocaster</p>
+<p class="text-xs text-slate-500">Neck Pickup</p>
+</div>
+</li>
+<li class="flex items-center gap-3">
+<div class="size-10 bg-slate-100 dark:bg-[#282e39] rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400">speaker</span>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-800 dark:text-white">Fender Deluxe Reverb</p>
+<p class="text-xs text-slate-500">Volume 4, Treble 6</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="bg-white dark:bg-[#1C2333] rounded-xl p-6 shadow-sm border border-slate-200 dark:border-[#282e39]">
+<h3 class="text-lg font-bold mb-4 text-slate-900 dark:text-white">Comments (3)</h3>
+<div class="space-y-4">
+<div class="flex gap-3">
+<div class="size-8 rounded-full bg-slate-200 dark:bg-slate-700 bg-cover" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuABzvpl3BFlgbEot8kBtbSMgJv_EBz95KZxE6GdUdJMqon80w-6gp8oi9KxIfKAwy37h3BuQkpl0NxLNsEciraOyZiP_x1N8I-1g6RzvryCN63wHckCk8rgyiJ4zBeISJCefG6tqQKQFTnLpkanazfTDwgyDmgmbYQJG0uY7yBzdR6g8An4eKeTG3Ud77NUNqiF2FAhDLuYExQf10o6rV8WL2BqQpWhv76k9esKSupyn1-ZUoQQBxmpvyU0QdomUgjyJ1YhAvqjIxg");'></div>
+<div>
+<p class="text-sm font-bold text-slate-800 dark:text-white">AlexRiffs</p>
+<p class="text-sm text-slate-600 dark:text-slate-400">This tone is buttery smooth! Thanks for sharing the compressor settings.</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="size-8 rounded-full bg-slate-200 dark:bg-slate-700 bg-cover" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCCl7chSPU7yxQiyjCaKfB50V6MZoXVv2Q5cfSJ6AQM_SHNsOGw4PDndrBn8fHDFbd5K_DbXB_AdCO1YIjZY5RXeT5WVzPNxwGdYtomUeqy7Xm0oU_8pD8_3Pvyn0g1z6i_Lp7RmGKlfesReb9XVUeCs8lJzpP1hd3Fr6h3-YwbjT4Bktqdr1DrfAOrvjjciY3Y1nFSI0va0w4pvVg_ngTtfFg2f5aHaZnb68mVHImrpXNNQxQ37p-hEb5RH2dyEtpf6x0PlA0bP38");'></div>
+<div>
+<p class="text-sm font-bold text-slate-800 dark:text-white">SarahKeys</p>
+<p class="text-sm text-slate-600 dark:text-slate-400">Do you think this works with humbuckers too?</p>
+</div>
+</div>
+<a class="block text-center text-sm text-primary font-medium mt-2 hover:underline" href="#">View all comments</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="border-t border-slate-200 dark:border-[#282e39] bg-surface-light dark:bg-[#111318] py-8 mt-auto">
+<div class="max-w-[1280px] mx-auto px-4 md:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2 text-slate-900 dark:text-white">
+<div class="size-5">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<span class="font-bold text-sm">ToneShare</span>
+</div>
+<p class="text-sm text-slate-500">© 2024 ToneShare. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

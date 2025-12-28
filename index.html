@@ -1,27 +1,291 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="./dooña.png" type="image/x-icon">
-    <link rel="stylesheet" href="style.css">
-    <title>Monja Bros</title>
+    <title>ToneShare</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="styles/main.css">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111318",
+                        "card-dark": "#1c1f27",
+                        "border-dark": "#282e39",
+                        "text-secondary": "#9da6b9"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                },
+            },
+        }
+    </script>
 </head>
-<body>
-    
-    <div class="fondo">
-        <h1 class="contador">
-            Puntuacion: 0/25
-        </h1>
-        <h1 class="restante">
-            Tiempo restante: 60 segundos    
-        </h1>
-        <img src="./coin.png" alt="" class="coin">
-        <img src="./fondo.jpg" alt="" class="fondo">
-        <img src="./dooña.png" alt="" class="personaje">
-    </div>
-
-    <script src="js.js"></script>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-x-hidden antialiased">
+    <header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-border-dark bg-[#111318]/90 backdrop-blur-md px-6 py-3 lg:px-10 transition-all duration-300">
+        <a href="index.html" class="flex items-center gap-4 text-white cursor-pointer hover:opacity-80 transition-opacity">
+            <div class="size-8 flex items-center justify-center rounded bg-gradient-to-br from-primary to-blue-400 text-white shadow-[0_0_15px_rgba(19,91,236,0.5)]">
+                <span class="material-symbols-outlined text-[20px]">graphic_eq</span>
+            </div>
+            <h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">ToneShare</h2>
+        </a>
+        <div class="hidden md:flex flex-1 justify-end gap-8">
+            <div class="flex items-center gap-9">
+                <a class="text-white hover:text-primary transition-colors text-sm font-medium leading-normal relative group" href="explore.html">
+                    Effects
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                </a>
+                <a class="text-white hover:text-primary transition-colors text-sm font-medium leading-normal relative group" href="explore.html">
+                    Artists
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                </a>
+                <a class="text-white hover:text-primary transition-colors text-sm font-medium leading-normal relative group" href="explore.html">
+                    Songs
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                </a>
+            </div>
+            <div class="flex gap-2">
+                <a href="signup.html" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary hover:bg-blue-600 hover:shadow-[0_0_20px_rgba(19,91,236,0.4)] hover:-translate-y-0.5 transition-all duration-300 text-white text-sm font-bold leading-normal tracking-[0.015em]">
+                    <span class="truncate">Sign Up</span>
+                </a>
+                <a href="login.html" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-[#282e39] hover:bg-[#353b47] hover:-translate-y-0.5 transition-all text-white text-sm font-bold leading-normal tracking-[0.015em]">
+                    <span class="truncate">Log In</span>
+                </a>
+            </div>
+        </div>
+        <div class="flex md:hidden text-white">
+            <span class="material-symbols-outlined">menu</span>
+        </div>
+    </header>
+    <main>
+        <div class="w-full">
+            <div class="relative flex min-h-[600px] flex-col gap-6 bg-cover bg-center bg-no-repeat items-center justify-center p-4 lg:p-10" data-alt="Dark moody music studio with neon lighting and pedalboards" style='background-image: linear-gradient(rgba(17, 19, 24, 0.6) 0%, rgba(17, 19, 24, 0.95) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAAyM5Jo0Gj5CA8Y5WZky0Y1acCYdcpHIGybhC0EU32QayuatVFTsQQhou2SMzJU2j0z87tuXAT_z2EMWHDnfbCeydHXBsNnngHOohAh4pimBnMYCPhKqFAuFZ1hbgvZwEBo03Kd4u9vHaMdkGJstcgnrIVlDqiX4LoAa78dTBAqoVkBwUy64UJIfkTGU4IsTpYbEvEU-v8g4Nt4D42m4wqEml9w5ySxSgPKB5tFu8fsBvO09wgQVjukeKqB716JDWtnefMyUeglZU");'>
+                <div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent opacity-30 animate-pulse-slow pointer-events-none"></div>
+                <div class="flex flex-col gap-4 text-center max-w-4xl z-10">
+                    <h1 class="text-white text-4xl font-black leading-tight tracking-[-0.033em] md:text-7xl md:leading-[1.1] drop-shadow-2xl">
+                        Find the signal chain for <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-primary">your favorite tracks.</span>
+                    </h1>
+                    <h2 class="text-gray-300 text-lg font-normal leading-normal md:text-xl max-w-2xl mx-auto">
+                        Crowdsourced effect setups for guitar, bass, and synth. Decode the sound of your heroes with interactive diagrams.
+                    </h2>
+                </div>
+                <div class="flex flex-col w-full max-w-[640px] mt-8 z-20 group">
+                    <div class="relative flex w-full flex-1 items-stretch rounded-xl h-14 md:h-16 shadow-[0_0_40px_rgba(0,0,0,0.5)] transition-shadow duration-300 group-focus-within:shadow-[0_0_50px_rgba(19,91,236,0.3)] ring-1 ring-border-dark group-focus-within:ring-2 group-focus-within:ring-primary">
+                        <div class="text-[#9da6b9] flex bg-[#1c1f27]/80 backdrop-blur-md items-center justify-center pl-6 rounded-l-xl">
+                            <span class="material-symbols-outlined group-focus-within:text-primary transition-colors">search</span>
+                        </div>
+                        <input class="flex w-full min-w-0 flex-1 resize-none overflow-hidden text-white focus:outline-none bg-[#1c1f27]/80 backdrop-blur-md h-full placeholder:text-[#586173] px-4 text-base md:text-lg font-normal transition-all" placeholder="Try 'Tame Impala', 'Fuzz', or 'Slowdive'..." value=""/>
+                        <div class="flex items-center justify-center rounded-r-xl bg-[#1c1f27]/80 backdrop-blur-md pr-2">
+                            <button class="flex min-w-[100px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 md:h-12 bg-primary hover:bg-blue-600 text-white text-sm font-bold leading-normal tracking-[0.015em] transition-all transform active:scale-95 shadow-lg shadow-blue-900/50">
+                                <span>Search</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-16">
+                    <div class="flex justify-between items-end mb-6">
+                        <div>
+                            <h2 class="text-white text-[28px] font-bold leading-tight flex items-center gap-2">
+                                <span class="material-symbols-outlined text-yellow-400">workspace_premium</span>
+                                Editor's Choice
+                            </h2>
+                            <p class="text-text-secondary text-sm mt-1">Hand-picked breakdown of the week</p>
+                        </div>
+                        <div class="hidden md:flex gap-2">
+                            <button class="w-10 h-10 rounded-full border border-border-dark bg-card-dark flex items-center justify-center hover:bg-primary hover:border-primary hover:text-white text-text-secondary transition-colors"><span class="material-symbols-outlined">chevron_left</span></button>
+                            <button class="w-10 h-10 rounded-full border border-border-dark bg-card-dark flex items-center justify-center hover:bg-primary hover:border-primary hover:text-white text-text-secondary transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
+                        </div>
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden bg-card-dark border border-border-dark group hover:border-primary/40 transition-all shadow-2xl">
+                        <div class="flex flex-col md:flex-row h-auto md:h-[320px]">
+                            <div class="w-full md:w-3/5 relative h-[250px] md:h-full overflow-hidden cursor-pointer">
+                                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCKGF3JheyAoLQofa4UNedZPVP0LYfrvVGIEq-VByB_uRaMzP-qzsE-ovThkGaq2ldZ_Ii2t2roh8sEtiZSuO1Lh8Mn7ZrsJZfvDDBSdWvMMslO2nMc5TOHLgwFWRlSUcvBcP2UrK0AzUMwyJ65qoBQZCp5Elj7xUyCiIhJaZnERFESkz0VnQPyUDauRHEF627z3k7KClRusgIzt9hgV0SQiLKFLIXlrihzUOuSJ_v2Vo-V3bItiTp9to7IjNIae9Nm8WQUp2JePmw");'></div>
+                                <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-black/80 via-black/20 to-transparent"></div>
+                                <div class="absolute inset-0 flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+                                    <div class="w-16 h-16 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center hover:bg-primary hover:scale-110 hover:border-primary transition-all shadow-[0_0_30px_rgba(0,0,0,0.5)] cursor-pointer">
+                                        <span class="material-symbols-outlined text-3xl text-white ml-1 fill-current">play_arrow</span>
+                                    </div>
+                                </div>
+                                <div class="absolute bottom-6 left-6 md:hidden">
+                                    <h3 class="text-3xl font-bold text-white mb-1">Comfortably Numb</h3>
+                                    <p class="text-gray-300 text-lg">Pink Floyd • The Wall</p>
+                                </div>
+                            </div>
+                            <div class="w-full md:w-2/5 p-8 flex flex-col justify-center relative bg-gradient-to-b from-card-dark to-[#16181d]">
+                                <div class="hidden md:block">
+                                    <div class="flex items-center gap-2 mb-3">
+                                        <span class="rounded bg-primary/20 border border-primary/30 px-2 py-0.5 text-[11px] font-bold uppercase text-primary tracking-wide">Deconstructed</span>
+                                        <div class="flex items-center gap-1 text-yellow-400 text-xs font-bold">
+                                            <span class="material-symbols-outlined text-[14px] fill-current">star</span> 5.0
+                                        </div>
+                                    </div>
+                                    <h3 class="text-3xl font-bold text-white mb-1">Comfortably Numb</h3>
+                                    <p class="text-gray-300 text-lg mb-6">Pink Floyd</p>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="flex items-center gap-3 text-sm text-gray-300">
+                                        <div class="w-8 h-8 rounded bg-[#282e39] flex items-center justify-center text-primary"><span class="material-symbols-outlined text-lg">blur_on</span></div>
+                                        <div class="flex-1 border-b border-border-dark pb-2 mb-1">
+                                            <span class="font-bold text-white">Big Muff Pi</span> <span class="text-xs text-gray-500 ml-1">Sustain: 70%</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-sm text-gray-300">
+                                        <div class="w-8 h-8 rounded bg-[#282e39] flex items-center justify-center text-purple-400"><span class="material-symbols-outlined text-lg">graphic_eq</span></div>
+                                        <div class="flex-1 border-b border-border-dark pb-2 mb-1">
+                                            <span class="font-bold text-white">Electric Mistress</span> <span class="text-xs text-gray-500 ml-1">Rate: Slow</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-sm text-gray-300">
+                                        <div class="w-8 h-8 rounded bg-[#282e39] flex items-center justify-center text-green-400"><span class="material-symbols-outlined text-lg">repeat</span></div>
+                                        <div class="flex-1">
+                                            <span class="font-bold text-white">Memory Man</span> <span class="text-xs text-gray-500 ml-1">380ms</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="mt-8 w-full py-3 rounded-lg bg-white text-black font-bold hover:bg-gray-200 transition-colors flex items-center justify-center gap-2 group/btn">
+                                    View Full Setup <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="my-16 rounded-2xl bg-gradient-to-br from-[#1c1f27] to-blue-900/40 p-8 md:p-12 border border-border-dark relative overflow-hidden group hover:border-primary/30 transition-all">
+            <div class="absolute right-0 top-0 h-full w-1/3 bg-[url('https://images.unsplash.com/photo-1525011268546-bf3f9b007f6a?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-20 mix-blend-overlay group-hover:scale-110 transition-transform duration-700" data-alt="Close up of guitar pedal board"></div>
+            <div class="relative z-10 flex flex-col items-start gap-4 max-w-2xl">
+                <div class="rounded-full bg-primary/20 px-3 py-1 text-xs font-bold text-primary border border-primary/30 uppercase tracking-wide">
+                    Contribution
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-white">Know a secret setup?</h2>
+                <p class="text-gray-300 text-lg">
+                    Help the community decode the sounds of tomorrow. Share your pedalboard diagrams, VST chains, and amp settings.
+                </p>
+                <button class="mt-4 flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-base font-bold text-black transition-all hover:scale-105 hover:bg-gray-100 hover:shadow-xl">
+                    <span class="material-symbols-outlined">upload</span>
+                    Share Your Rig
+                </button>
+            </div>
+        </div>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-2">
+            <h2 class="text-white text-[22px] font-bold leading-tight">Fresh from the Lab</h2>
+            <a class="text-primary text-sm font-bold flex items-center gap-1 hover:gap-2 transition-all group" href="#">
+                View All <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div class="group flex flex-col rounded-lg bg-card-dark border border-border-dark hover:border-primary/50 cursor-pointer p-3 hover:-translate-y-1 transition-all duration-300 hover:shadow-lg">
+                <div class="aspect-square rounded-md bg-cover bg-center mb-3 relative overflow-hidden" data-alt="Album art gradient blue" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD1sHwUo9qLSjamda6XgsLml6XUTnnZyO8pNdivP4R-hV1fr8S21nPDNtJiYpQXF2LVYufLivbabYr9TX3iYOBwlWO2MeP6IHy46NzcJgjH1ALYiReICXTzSvxNKDFGHFtVNTcY3_i2JFpeXj35di3Rgc6kx286XXqDtIDDvjd5WzSD6YBoOXWHstmA5DU1TrkQ07VVClaYBQIoYTBOwj9YYMQ6kNvGmPaPTE3xfSrY4vxBpyec0IRQu_Z2khpEAiKZalxitP8M8pw");'>
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="material-symbols-outlined text-white">play_circle</span>
+                    </div>
+                </div>
+                <h4 class="font-bold text-white text-sm line-clamp-1 group-hover:text-primary transition-colors">Slow Dancing</h4>
+                <p class="text-xs text-text-secondary">John Mayer</p>
+            </div>
+        </div>
+        <div class="px-4 md:px-10 lg:px-40 flex flex-1 justify-center py-12">
+            <div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+                <div class="relative mb-12 overflow-hidden rounded-2xl border border-border-dark bg-card-dark p-6 md:p-8 shadow-2xl transition-all hover:border-primary/40">
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-50"></div>
+                    <div class="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-primary/20 blur-[100px] pointer-events-none"></div>
+                    <div class="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-center">
+                        <div class="flex flex-col gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/20 text-primary shadow-[0_0_15px_rgba(19,91,236,0.3)]">
+                                    <span class="material-symbols-outlined">waving_hand</span>
+                                </div>
+                                <h2 class="text-2xl font-bold text-white">Welcome to ToneShare</h2>
+                            </div>
+                            <p class="max-w-xl text-text-secondary">
+                                New here? Start building your digital pedalboard, discover how your favorite artists craft their tone, or join the community discussion.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <button class="group flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-white shadow-[0_0_20px_rgba(19,91,236,0.3)] transition-all hover:-translate-y-0.5 hover:bg-blue-600 hover:shadow-[0_0_30px_rgba(19,91,236,0.5)]">
+                                <span class="material-symbols-outlined text-[20px]">add_circle</span>
+                                Create First Setup
+                            </button>
+                            <button class="group flex items-center gap-2 rounded-lg border border-border-dark bg-[#282e39] px-5 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#353b47] hover:text-white">
+                                <span>Start Guide</span>
+                                <span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-border-dark mb-8">
+            <h2 class="text-white text-[24px] font-bold leading-tight tracking-[-0.015em]">Community Setups</h2>
+            <div class="flex gap-1 bg-[#111318] p-1 rounded-lg border border-border-dark">
+                <button class="px-4 py-1.5 rounded-md bg-[#282e39] text-white text-sm font-bold shadow-sm">Trending</button>
+                <button class="px-4 py-1.5 rounded-md text-text-secondary hover:text-white hover:bg-[#1c1f27] transition-colors text-sm font-medium">Newest</button>
+                <button class="px-4 py-1.5 rounded-md text-text-secondary hover:text-white hover:bg-[#1c1f27] transition-colors text-sm font-medium">Top Rated</button>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="group flex flex-col rounded-xl bg-card-dark border border-border-dark hover:border-primary/50 hover:shadow-[0_10px_30px_-10px_rgba(19,91,236,0.3)] hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden">
+                <div class="relative aspect-[4/3] w-full bg-cover bg-center overflow-hidden" data-alt="Abstract sound waves pattern dark" style='background-image: linear-gradient(0deg, rgba(28, 31, 39, 0.9) 0%, rgba(0, 0, 0, 0) 50%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCjo2OizfvRWnTmMGA2RiZlThEprIjnPpoQsSpipazSljDcEAhNbcWW6RI-Nn4VJcRSPUKOqVBTMyj9PjPKpWzBPDTn0S9330gr5QTVyCWaTmmeTteSLJa5DSWV7R1jwBJYddEWMFL2IcIDTRXUtNiYb_KgeuzLrV6iSc3GINqhn278W0ouFIyu9EQ64JyDNJ3_MuaC83fRk_Iu0VlAilmT4lFtWlE5EPjWdnE0DQPgABjSSpbss3PFARo_6OaC0OPhU9hIprakb44");'>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px] flex items-center justify-center z-10">
+                        <button class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white shadow-lg transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                            <span class="material-symbols-outlined fill-current ml-1">play_arrow</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="border-t border-border-dark bg-[#0b0d11] px-10 py-12">
+        <div class="mx-auto max-w-[1200px] flex flex-col md:flex-row justify-between gap-10">
+            <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-2 text-white">
+                    <div class="size-6 flex items-center justify-center rounded bg-gradient-to-br from-primary to-blue-400 text-white">
+                        <span class="material-symbols-outlined text-[16px]">graphic_eq</span>
+                    </div>
+                    <h3 class="font-bold text-xl tracking-tight">ToneShare</h3>
+                </div>
+                <p class="text-text-secondary text-sm max-w-[300px]">
+                    The world's largest crowdsourced database of signal chains, effect settings, and studio secrets.
+                </p>
+            </div>
+            <div class="flex gap-16 flex-wrap">
+                <div class="flex flex-col gap-3">
+                    <h4 class="text-white font-bold text-sm">Discover</h4>
+                    <a class="text-text-secondary hover:text-white text-sm transition-colors" href="#">Trending Songs</a>
+                    <a class="text-text-secondary hover:text-white text-sm transition-colors" href="#">Newest Setups</a>
+                    <a class="text-text-secondary hover:text-white text-sm transition-colors" href="#">Top Rated Artists</a>
+                    <a class="text-text-secondary hover:text-white text-sm transition-colors" href="#">Browse Genres</a>
+                </div>
+                <div class="flex flex-col gap-3">
+                    <h4 class="text-white font-bold text-sm">Community</h4>
+                    <a class="text-text-secondary hover:text-white text-sm transition-colors" href="#">Request a Song</a>
+                    <a class="text-text-secondary hover:text-white text-sm transition-colors" href="#">Submit Setup</a>
+                    <a class="text-text-secondary hover:text-white text-sm transition-colors" href="#">Leaderboard</a>
+                </div>
+                <div class="flex flex-col gap-3">
+                    <h4 class="text-white font-bold text-sm">Legal</h4>
+                    <a class="text-text-secondary hover:text-white text-sm transition-colors" href="#">Privacy Policy</a>
+                    <a class="text-text-secondary hover:text-white text-sm transition-colors" href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+        <div class="mx-auto max-w-[1200px] mt-12 pt-8 border-t border-border-dark flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-text-secondary text-xs">© 2024 ToneShare. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="js/app.js"></script>
 </body>
 </html>
