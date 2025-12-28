@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ToneHunt - Explorar Setups</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111318;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #282e39;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b4354;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-x-hidden flex flex-col min-h-screen">
+<!-- Top Navbar -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#282e39] bg-[#111318]/90 backdrop-blur-md px-10 py-3">
+    <a href="index.html" class="flex items-center gap-4 text-white">
+        <div class="size-8 text-primary">
+            <svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+            </svg>
+        </div>
+        <h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em]">ToneShare</h2>
+    </a>
+    <div class="flex flex-1 justify-end gap-8">
+        <div class="hidden lg:flex items-center gap-9">
+            <a class="text-[#9da6b9] hover:text-white text-sm font-medium leading-normal transition-colors" href="index.html">Home</a>
+            <a class="text-white text-sm font-medium leading-normal" href="explore.html">Explorar</a>
+            <a class="text-[#9da6b9] hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Mis Setups</a>
+            <a class="text-[#9da6b9] hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Perfil</a>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="signup.html" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary hover:bg-primary/90 transition-colors text-white text-sm font-bold leading-normal tracking-[0.015em]">
+                <span class="truncate">Crear Setup</span>
+            </a>
+            <a href="login.html" class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-[#282e39]" data-alt="User profile avatar showing a guitar player silhouette" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCwX3yhWn5C1eGUMTIjRDoB2h62YLpVMQ5dDgenuSJYr67K-V-7NIjiqqlaADC4q7N219x9SFynyDfFJyayoLQpN7fza4LS5N8ufv1g2VgT4pZeJrJOq_UyzZ0I5F8Lf3RQ9hivBhm_DPIHEpegWDn02SOuk3mWxCoW2pTGvJVMJsOIE6xst1622iwDI9Xe0T3T9yPjGGY-8idd31vwRUImPzqmSJnmL4IHOmRPDGlBIRmY_F6BD5d0uZOXKcRsYLgsU0sDD0T3vQY");'></a>
+        </div>
+    </div>
+</header>
+<!-- Main Content Layout -->
+<main class="flex-1 flex flex-col lg:flex-row max-w-[1600px] mx-auto w-full">
+<!-- Sidebar Filters (Desktop) -->
+<aside class="hidden lg:flex flex-col w-64 shrink-0 border-r border-[#282e39] bg-[#111318] p-6 gap-8 h-[calc(100vh-65px)] sticky top-[65px] overflow-y-auto">
+<div>
+<h3 class="text-white text-sm font-bold uppercase tracking-wider mb-4">Instrumento</h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center justify-center w-5 h-5 rounded border border-[#3b4354] bg-[#1c1f27] group-hover:border-primary transition-colors">
+<input class="peer appearance-none w-full h-full opacity-0 absolute" type="checkbox"/>
+<span class="material-symbols-outlined text-primary opacity-0 peer-checked:opacity-100 text-[16px]">check</span>
+</div>
+<span class="text-[#9da6b9] text-sm group-hover:text-white transition-colors">Guitarra Eléctrica</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center justify-center w-5 h-5 rounded border border-[#3b4354] bg-[#1c1f27] group-hover:border-primary transition-colors">
+<input class="peer appearance-none w-full h-full opacity-0 absolute" type="checkbox"/>
+<span class="material-symbols-outlined text-primary opacity-0 peer-checked:opacity-100 text-[16px]">check</span>
+</div>
+<span class="text-[#9da6b9] text-sm group-hover:text-white transition-colors">Bajo</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center justify-center w-5 h-5 rounded border border-[#3b4354] bg-[#1c1f27] group-hover:border-primary transition-colors">
+<input class="peer appearance-none w-full h-full opacity-0 absolute" type="checkbox"/>
+<span class="material-symbols-outlined text-primary opacity-0 peer-checked:opacity-100 text-[16px]">check</span>
+</div>
+<span class="text-[#9da6b9] text-sm group-hover:text-white transition-colors">Sintetizador</span>
+</label>
+</div>
+</div>
+<div class="h-px bg-[#282e39] w-full"></div>
+<div>
+<h3 class="text-white text-sm font-bold uppercase tracking-wider mb-4">Género</h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center justify-center w-5 h-5 rounded border border-[#3b4354] bg-[#1c1f27] group-hover:border-primary transition-colors">
+<input checked="" class="peer appearance-none w-full h-full opacity-0 absolute" type="checkbox"/>
+<span class="material-symbols-outlined text-primary opacity-0 peer-checked:opacity-100 text-[16px]">check</span>
+</div>
+<span class="text-[#9da6b9] text-sm group-hover:text-white transition-colors">Rock Alternativo</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center justify-center w-5 h-5 rounded border border-[#3b4354] bg-[#1c1f27] group-hover:border-primary transition-colors">
+<input class="peer appearance-none w-full h-full opacity-0 absolute" type="checkbox"/>
+<span class="material-symbols-outlined text-primary opacity-0 peer-checked:opacity-100 text-[16px]">check</span>
+</div>
+<span class="text-[#9da6b9] text-sm group-hover:text-white transition-colors">Blues</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center justify-center w-5 h-5 rounded border border-[#3b4354] bg-[#1c1f27] group-hover:border-primary transition-colors">
+<input class="peer appearance-none w-full h-full opacity-0 absolute" type="checkbox"/>
+<span class="material-symbols-outlined text-primary opacity-0 peer-checked:opacity-100 text-[16px]">check</span>
+</div>
+<span class="text-[#9da6b9] text-sm group-hover:text-white transition-colors">Metal</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center justify-center w-5 h-5 rounded border border-[#3b4354] bg-[#1c1f27] group-hover:border-primary transition-colors">
+<input class="peer appearance-none w-full h-full opacity-0 absolute" type="checkbox"/>
+<span class="material-symbols-outlined text-primary opacity-0 peer-checked:opacity-100 text-[16px]">check</span>
+</div>
+<span class="text-[#9da6b9] text-sm group-hover:text-white transition-colors">Shoegaze</span>
+</label>
+</div>
+</div>
+<div class="h-px bg-[#282e39] w-full"></div>
+<div>
+<h3 class="text-white text-sm font-bold uppercase tracking-wider mb-4">Efectos</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-[#282e39] hover:bg-[#3b4354] rounded-full text-xs text-white cursor-pointer transition-colors">Fuzz</span>
+<span class="px-3 py-1 bg-[#282e39] hover:bg-[#3b4354] rounded-full text-xs text-white cursor-pointer transition-colors">Delay</span>
+<span class="px-3 py-1 bg-[#282e39] hover:bg-[#3b4354] rounded-full text-xs text-white cursor-pointer transition-colors">Reverb</span>
+<span class="px-3 py-1 bg-[#282e39] hover:bg-[#3b4354] rounded-full text-xs text-white cursor-pointer transition-colors">Overdrive</span>
+<span class="px-3 py-1 bg-primary/20 text-primary border border-primary/30 rounded-full text-xs cursor-pointer transition-colors">Octave</span>
+</div>
+</div>
+</aside>
+<!-- Right Content Area -->
+<div class="flex-1 flex flex-col w-full">
+<!-- Hero Search Area -->
+<div class="relative w-full h-[240px] flex items-center justify-center bg-cover bg-center" data-alt="Abstract dark background with blue stage lighting smoke effect" style='background-image: linear-gradient(0deg, rgba(16, 22, 34, 1) 0%, rgba(16, 22, 34, 0.8) 50%, rgba(16, 22, 34, 0.6) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAKuuRWcrKFXvu-5OF_Vq1se2T5VERXIwIa2JkVUfFJfFwu7fg3K9-ebb5rTMoqRtSt-4YkPVkKMpNguGdtDPBkQPyI59RNvc_yza5QeuJuQQVC9bPIK18A0oINI5ouoVIXm2hV6uxGP98FKiNdoalWNAiqHGZ-f6BCmSrU2STvX3HAWJ-TYIH1bC1vQBMZWra-xWtuDpfl4YS0KIHV9mwBl0RA38re9KuqyfZgYvOLvEqwfjS7qpw2q_tciXH--nexo3H5YEnYDh4");'>
+<div class="w-full max-w-2xl px-4 flex flex-col items-center gap-6">
+<h1 class="text-3xl md:text-4xl font-bold text-white text-center">Encuentra tu sonido perfecto</h1>
+<div class="w-full relative shadow-2xl shadow-primary/10">
+<div class="flex w-full items-stretch rounded-xl h-14 bg-[#282e39] border border-[#3b4354] focus-within:border-primary transition-colors overflow-hidden">
+<div class="text-[#9da6b9] flex items-center justify-center pl-4 pr-2">
+<span class="material-symbols-outlined text-[24px]">search</span>
+</div>
+<input class="flex w-full min-w-0 flex-1 resize-none bg-transparent text-white focus:outline-0 placeholder:text-[#9da6b9] px-2 text-base font-normal leading-normal" placeholder="Buscar por canción, artista o pedal..." value=""/>
+</div>
+</div>
+</div>
+</div>
+<!-- Content Container -->
+<div class="p-6 md:p-10 flex flex-col gap-8">
+<!-- Toolbar: Chips & Sort -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<!-- Categories/Chips -->
+<div class="flex gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary text-white px-4 hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span class="text-sm font-medium">Todos</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#282e39] hover:bg-[#3b4354] px-4 transition-colors group">
+<span class="material-symbols-outlined text-[20px] text-[#9da6b9] group-hover:text-white">star</span>
+<span class="text-white text-sm font-medium">Populares</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#282e39] hover:bg-[#3b4354] px-4 transition-colors group">
+<span class="material-symbols-outlined text-[20px] text-[#9da6b9] group-hover:text-white">trending_up</span>
+<span class="text-white text-sm font-medium">Tendencias</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#282e39] hover:bg-[#3b4354] px-4 transition-colors group">
+<span class="material-symbols-outlined text-[20px] text-[#9da6b9] group-hover:text-white">new_releases</span>
+<span class="text-white text-sm font-medium">Recientes</span>
+</button>
+</div>
+<!-- Sort Dropdown Trigger (Visual only) -->
+<div class="flex items-center gap-2">
+<span class="text-[#9da6b9] text-sm">Ordenar por:</span>
+<button class="flex items-center gap-1 text-white text-sm font-medium hover:text-primary transition-colors">
+                            Relevancia
+                            <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<article class="group relative flex flex-col bg-[#1c1f27] rounded-xl border border-[#282e39] hover:border-primary/50 overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 hover:-translate-y-1 cursor-pointer">
+<div class="p-5 flex flex-col gap-4 h-full">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-white text-lg font-bold leading-tight group-hover:text-primary transition-colors">Comfortably Numb</h3>
+<p class="text-[#9da6b9] text-sm mt-1">Pink Floyd</p>
+</div>
+<div class="size-8 rounded-full bg-[#282e39] flex items-center justify-center text-[#9da6b9] shrink-0">
+<span class="material-symbols-outlined text-[20px]">music_note</span>
+</div>
+</div>
+<!-- Chain Visualization -->
+<div class="flex flex-col gap-2 mt-2">
+<span class="text-xs text-[#586072] font-semibold uppercase tracking-wider">Cadena de Efectos</span>
+<div class="flex items-center gap-1 overflow-hidden relative">
+<div class="flex items-center gap-1 w-full">
+<div class="px-2 py-1.5 rounded bg-[#282e39] border border-[#3b4354] text-xs font-medium text-white whitespace-nowrap">Comp</div>
+<span class="material-symbols-outlined text-[#586072] text-[14px]">arrow_right_alt</span>
+<div class="px-2 py-1.5 rounded bg-primary/20 border border-primary/40 text-xs font-medium text-white whitespace-nowrap shadow-[0_0_10px_rgba(19,91,236,0.3)]">Big Muff</div>
+<span class="material-symbols-outlined text-[#586072] text-[14px]">arrow_right_alt</span>
+<div class="px-2 py-1.5 rounded bg-[#282e39] border border-[#3b4354] text-xs font-medium text-white whitespace-nowrap">Delay</div>
+<span class="material-symbols-outlined text-[#586072] text-[14px]">arrow_right_alt</span>
+<div class="px-2 py-1.5 rounded bg-[#282e39] border border-[#3b4354] text-xs font-medium text-white whitespace-nowrap">Rev</div>
+</div>
+<div class="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-[#1c1f27] to-transparent"></div>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-[#282e39] flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-cover bg-center" data-alt="User avatar for GilmourFan99" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBJqJizzOdOJtVgcY_4wvHI18L5mELa_SxNtGYhpEbz5cXdFoRQbnSfmzcBmQup3H78uyoka52mzJIyLyJHgLCmInJxtmADg0iUN7Xj6r3huXxaRVYvVq1ogaU9_asbS4CsydGua9ThRlTpWrBHDB5C3y-BalHUlf10KUlFcB1-qTj-dzA2T1cCdwIn7laNcVVIU5HmwW1Rh0uEq5Hs0oNqRasqR9__6sgT49alT_q1MBLigoOUtHHo_81yI3Jx4dYYHUCqDko445M");'></div>
+<span class="text-xs font-medium text-[#9da6b9] hover:text-white transition-colors">GilmourFan99</span>
+</div>
+<div class="flex items-center gap-1 text-[#9da6b9] group-hover:text-pink-500 transition-colors">
+<span class="material-symbols-outlined text-[16px] fill-current">favorite</span>
+<span class="text-xs font-bold">1.2k</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="group relative flex flex-col bg-[#1c1f27] rounded-xl border border-[#282e39] hover:border-primary/50 overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 hover:-translate-y-1 cursor-pointer">
+<div class="p-5 flex flex-col gap-4 h-full">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-white text-lg font-bold leading-tight group-hover:text-primary transition-colors">Do I Wanna Know?</h3>
+<p class="text-[#9da6b9] text-sm mt-1">Arctic Monkeys</p>
+</div>
+<div class="size-8 rounded-full bg-[#282e39] flex items-center justify-center text-[#9da6b9] shrink-0">
+<span class="material-symbols-outlined text-[20px]">graphic_eq</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-2">
+<span class="text-xs text-[#586072] font-semibold uppercase tracking-wider">Cadena de Efectos</span>
+<div class="flex items-center gap-1 overflow-hidden relative">
+<div class="flex items-center gap-1 w-full">
+<div class="px-2 py-1.5 rounded bg-primary/20 border border-primary/40 text-xs font-medium text-white whitespace-nowrap shadow-[0_0_10px_rgba(19,91,236,0.3)]">Fuzz</div>
+<span class="material-symbols-outlined text-[#586072] text-[14px]">arrow_right_alt</span>
+<div class="px-2 py-1.5 rounded bg-[#282e39] border border-[#3b4354] text-xs font-medium text-white whitespace-nowrap">Octave</div>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-[#282e39] flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-cover bg-center" data-alt="User avatar for IndieRocker" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC_jWBvgZpu5ZSlOcAJGZcQnqQDxpYjWFygG8Q1OeTd2O69x-QKeCvkqJGJFuh81pKbn0EdJ9WjReBZIEUR6ao6Wy70ilc4oAQWmdWkrgC8TiYksIhQ5ctDJlpfDLmjyDk4I7v1YePnWNN_qU8oZevTTupMwb0dsQWMwi_0d3FpjH_fyJFQjDeq4IeB6oEykAndYj02B6HR_f1Pe0Uow58qya8XyZjk-M3-ME0tA-eCyn1hUAkbWXv1qMobsJgHGsOVJL0RjvzOVO4");'></div>
+<span class="text-xs font-medium text-[#9da6b9] hover:text-white transition-colors">IndieRocker</span>
+</div>
+<div class="flex items-center gap-1 text-[#9da6b9] group-hover:text-pink-500 transition-colors">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+<span class="text-xs font-bold">850</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="group relative flex flex-col bg-[#1c1f27] rounded-xl border border-[#282e39] hover:border-primary/50 overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 hover:-translate-y-1 cursor-pointer">
+<div class="p-5 flex flex-col gap-4 h-full">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-white text-lg font-bold leading-tight group-hover:text-primary transition-colors">Seven Nation Army</h3>
+<p class="text-[#9da6b9] text-sm mt-1">The White Stripes</p>
+</div>
+<div class="size-8 rounded-full bg-[#282e39] flex items-center justify-center text-[#9da6b9] shrink-0">
+<span class="material-symbols-outlined text-[20px]">music_note</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-2">
+<span class="text-xs text-[#586072] font-semibold uppercase tracking-wider">Cadena de Efectos</span>
+<div class="flex items-center gap-1 overflow-hidden relative">
+<div class="flex items-center gap-1 w-full">
+<div class="px-2 py-1.5 rounded bg-primary/20 border border-primary/40 text-xs font-medium text-white whitespace-nowrap shadow-[0_0_10px_rgba(19,91,236,0.3)]">Pitch Shift</div>
+<span class="material-symbols-outlined text-[#586072] text-[14px]">arrow_right_alt</span>
+<div class="px-2 py-1.5 rounded bg-[#282e39] border border-[#3b4354] text-xs font-medium text-white whitespace-nowrap">Big Muff</div>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-[#282e39] flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-cover bg-center" data-alt="User avatar for JackWhiteFan" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAyab2BNqtSiJwcBOMTlvypaEqXuLiFtH4kPaQZnquYW1t23sQBJ0fJiA_n5aHBzrca1crz3wOeGtpGU3_QZUQtusKjOxeVZkSU57FM8JtplstB_ApdF4q8Smpc1rXX0qG1EUD_ytNDgVpXG3b8EqsufUYgUC5j5EcPN4Smnnn8olO5OcYETTq6KTv5eI96-6JcnrXklxzNtLWKMtOwIQzsxNJ7ECH3QBZOac-AZpnLMOY4DvVBYw4LFyWnw6P5oPLwUWfhSKGxVt4");'></div>
+<span class="text-xs font-medium text-[#9da6b9] hover:text-white transition-colors">JackWhiteFan</span>
+</div>
+<div class="flex items-center gap-1 text-[#9da6b9] group-hover:text-pink-500 transition-colors">
+<span class="material-symbols-outlined text-[16px] fill-current">favorite</span>
+<span class="text-xs font-bold">2.3k</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="group relative flex flex-col bg-[#1c1f27] rounded-xl border border-[#282e39] hover:border-primary/50 overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 hover:-translate-y-1 cursor-pointer">
+<div class="p-5 flex flex-col gap-4 h-full">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-white text-lg font-bold leading-tight group-hover:text-primary transition-colors">Slow Dancing...</h3>
+<p class="text-[#9da6b9] text-sm mt-1">John Mayer</p>
+</div>
+<div class="size-8 rounded-full bg-[#282e39] flex items-center justify-center text-[#9da6b9] shrink-0">
+<span class="material-symbols-outlined text-[20px]">piano</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-2">
+<span class="text-xs text-[#586072] font-semibold uppercase tracking-wider">Cadena de Efectos</span>
+<div class="flex items-center gap-1 overflow-hidden relative">
+<div class="flex items-center gap-1 w-full">
+<div class="px-2 py-1.5 rounded bg-[#282e39] border border-[#3b4354] text-xs font-medium text-white whitespace-nowrap">Clean Boost</div>
+<span class="material-symbols-outlined text-[#586072] text-[14px]">arrow_right_alt</span>
+<div class="px-2 py-1.5 rounded bg-[#282e39] border border-[#3b4354] text-xs font-medium text-white whitespace-nowrap">Klon</div>
+<span class="material-symbols-outlined text-[#586072] text-[14px]">arrow_right_alt</span>
+<div class="px-2 py-1.5 rounded bg-primary/20 border border-primary/40 text-xs font-medium text-white whitespace-nowrap shadow-[0_0_10px_rgba(19,91,236,0.3)]">Spring Rev</div>
+</div>
+<div class="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-[#1c1f27] to-transparent"></div>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-[#282e39] flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-cover bg-center" data-alt="User avatar for BluesMaster" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC2SA-pAwrLlAaxd5iXNGcPL7EkfXutJojjtfezKl5iV7VYuhaymnlsB8_4LOZlVDVDJc54T7kJDRQv9_wxsQDGL-0GLKOCOF_71kYU-p_BL0URo-fRaKBMghRBsBg7dIycp7E2XC1damCbidfpTWccQ_inpEVPdbZ9Y0NWyUr4BebwDqg9zvWRgEoBlGfHo248Rzm82szWJD4w4HpTkce-qAe_WxUwGyQDWQiq3aPjkB6vA9Nm7nU7zPdAdupjjrjiAkxTdF2TyeI");'></div>
+<span class="text-xs font-medium text-[#9da6b9] hover:text-white transition-colors">BluesMaster</span>
+</div>
+<div class="flex items-center gap-1 text-[#9da6b9] group-hover:text-pink-500 transition-colors">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+<span class="text-xs font-bold">1.5k</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="group relative flex flex-col bg-[#1c1f27] rounded-xl border border-[#282e39] hover:border-primary/50 overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 hover:-translate-y-1 cursor-pointer">
+<div class="p-5 flex flex-col gap-4 h-full">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-white text-lg font-bold leading-tight group-hover:text-primary transition-colors">Everlong</h3>
+<p class="text-[#9da6b9] text-sm mt-1">Foo Fighters</p>
+</div>
+<div class="size-8 rounded-full bg-[#282e39] flex items-center justify-center text-[#9da6b9] shrink-0">
+<span class="material-symbols-outlined text-[20px]">music_note</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-2">
+<span class="text-xs text-[#586072] font-semibold uppercase tracking-wider">Cadena de Efectos</span>
+<div class="flex items-center gap-1 overflow-hidden relative">
+<div class="flex items-center gap-1 w-full">
+<div class="px-2 py-1.5 rounded bg-[#282e39] border border-[#3b4354] text-xs font-medium text-white whitespace-nowrap">OD-1</div>
+<span class="material-symbols-outlined text-[#586072] text-[14px]">arrow_right_alt</span>
+<div class="px-2 py-1.5 rounded bg-primary/20 border border-primary/40 text-xs font-medium text-white whitespace-nowrap shadow-[0_0_10px_rgba(19,91,236,0.3)]">Rat Dist</div>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-[#282e39] flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-cover bg-center" data-alt="User avatar for GrohlGrowl" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD3F4EHtRKJqGypA7N8eQvUgNetcMi4dMi3-lXj8I8smXP47NpBt5OQcFSzSRPOf2Q6aIpmJ_NbnV3RG2xZlwXej3IeIwRMPMDEGXoqrruzbgJk4G7bUSyRFt7rHdelpE70DoIu4GKLuBGJ_dM5n_p35_L2VH1I_xU5bCrQ1iVzmgMbICG1oTgMnSti0R6P47mcmzDctlpHHacmPnPBzzTzPLznDHOi1OaaEUicHIo-jcsFMfdTLouelokpe7chO8SLzVXwhYSt__w");'></div>
+<span class="text-xs font-medium text-[#9da6b9] hover:text-white transition-colors">GrohlGrowl</span>
+</div>
+<div class="flex items-center gap-1 text-[#9da6b9] group-hover:text-pink-500 transition-colors">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+<span class="text-xs font-bold">900</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="group relative flex flex-col bg-[#1c1f27] rounded-xl border border-[#282e39] hover:border-primary/50 overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 hover:-translate-y-1 cursor-pointer">
+<div class="p-5 flex flex-col gap-4 h-full">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-white text-lg font-bold leading-tight group-hover:text-primary transition-colors">Hysteria</h3>
+<p class="text-[#9da6b9] text-sm mt-1">Muse</p>
+</div>
+<div class="size-8 rounded-full bg-[#282e39] flex items-center justify-center text-[#9da6b9] shrink-0">
+<span class="material-symbols-outlined text-[20px]">music_note</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-2">
+<span class="text-xs text-[#586072] font-semibold uppercase tracking-wider">Cadena de Efectos</span>
+<div class="flex items-center gap-1 overflow-hidden relative">
+<div class="flex items-center gap-1 w-full">
+<div class="px-2 py-1.5 rounded bg-primary/20 border border-primary/40 text-xs font-medium text-white whitespace-nowrap shadow-[0_0_10px_rgba(19,91,236,0.3)]">Synth Fuzz</div>
+<span class="material-symbols-outlined text-[#586072] text-[14px]">arrow_right_alt</span>
+<div class="px-2 py-1.5 rounded bg-[#282e39] border border-[#3b4354] text-xs font-medium text-white whitespace-nowrap">Octave</div>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-[#282e39] flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-cover bg-center" data-alt="User avatar for MuseFanatic" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCA102_kHrUmHgXzRZhLKg67aX8HN4nK5gr4_x8JAxYRah3jX7_ehPLrTFwkWq9a95_TewA5jqkyP0Q7-aa7gO8DopHiouEECzNLhd-zo_wmhLP0Xxj5EBcn6L9w96lofXVY0WD1GIOEW1GtTdQNSFlW1zqnucG4INO3qMvXVh-5hXVP-POwi5bqIXImVv_2K2E_4JRSMk0RqZfa0cVRa3m124hpA3Mdpnps9eK6RImYfl2jvpk4GTRdHQ_R8vaqGxqBT_aIwC8Cjk");'></div>
+<span class="text-xs font-medium text-[#9da6b9] hover:text-white transition-colors">MuseFanatic</span>
+</div>
+<div class="flex items-center gap-1 text-[#9da6b9] group-hover:text-pink-500 transition-colors">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+<span class="text-xs font-bold">3.1k</span>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<div class="flex justify-center mt-8">
+<nav class="flex items-center gap-2">
+<button class="flex items-center justify-center size-9 rounded-lg bg-[#282e39] text-[#9da6b9] hover:text-white hover:bg-[#3b4354] transition-colors disabled:opacity-50">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="flex items-center justify-center size-9 rounded-lg bg-primary text-white font-medium">1</button>
+<button class="flex items-center justify-center size-9 rounded-lg bg-[#282e39] text-[#9da6b9] hover:text-white hover:bg-[#3b4354] transition-colors font-medium">2</button>
+<button class="flex items-center justify-center size-9 rounded-lg bg-[#282e39] text-[#9da6b9] hover:text-white hover:bg-[#3b4354] transition-colors font-medium">3</button>
+<span class="text-[#9da6b9] px-2">...</span>
+<button class="flex items-center justify-center size-9 rounded-lg bg-[#282e39] text-[#9da6b9] hover:text-white hover:bg-[#3b4354] transition-colors font-medium">8</button>
+<button class="flex items-center justify-center size-9 rounded-lg bg-[#282e39] text-[#9da6b9] hover:text-white hover:bg-[#3b4354] transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</nav>
+</div>
+</div>
+</div>
+</main>
+</body></html>
